@@ -1,73 +1,135 @@
-# React + TypeScript + Vite
+# 🍽️ Calculadora de Propinas y Consumo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web desarrollada con React y TypeScript que permite registrar pedidos de un menú, calcular el subtotal, aplicar porcentajes de propina y obtener el total a pagar.
 
-Currently, two official plugins are available:
+## 📚 Objetivo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El objetivo de este proyecto es practicar conceptos fundamentales de React mediante la construcción de una aplicación interactiva para la gestión de pedidos y cálculo automático de propinas.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Tecnologías utilizadas
 
-## Expanding the ESLint configuration
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* Local Storage
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🧠 Conceptos aplicados
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### React Hooks
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* useState
+* useEffect
+* useMemo
+
+### Custom Hooks
+
+Implementación de un hook personalizado:
+
+```typescript
+useOrder()
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Encargado de gestionar:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* Estado de la orden.
+* Persistencia de datos.
+* Agregado y eliminación de productos.
+* Gestión de propinas.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Persistencia de datos
+
+Uso de Local Storage para almacenar:
+
+* Productos seleccionados.
+* Porcentaje de propina.
+
+La información permanece disponible incluso después de recargar la página.
+
+### Optimización
+
+Uso de useMemo para evitar cálculos innecesarios:
+
+* Subtotal.
+* Propina.
+* Total a pagar.
+
+### TypeScript
+
+Definición de tipos personalizados:
+
+```typescript
+type MenuItems
+type OrderItem
 ```
+
+Garantizando mayor seguridad y mantenibilidad del código.
+
+---
+
+## ✨ Funcionalidades
+
+### Menú interactivo
+
+Permite seleccionar productos desde una lista de alimentos y bebidas.
+
+### Gestión de pedidos
+
+* Agregar productos.
+* Incrementar cantidades automáticamente.
+* Eliminar productos del pedido.
+
+### Cálculo automático
+
+La aplicación calcula automáticamente:
+
+* Subtotal.
+* Monto de propina.
+* Total a pagar.
+
+### Porcentajes de propina
+
+Opciones disponibles:
+
+* 10%
+* 20%
+* 50%
+
+### Reinicio de orden
+
+Permite limpiar completamente la orden y comenzar una nueva.
+
+---
+
+## 💡 Aprendizajes obtenidos
+
+Durante este proyecto practiqué:
+
+* Desarrollo de interfaces con React.
+* Uso de TypeScript para tipado estático.
+* Creación de Custom Hooks.
+* Persistencia de información con Local Storage.
+* Optimización mediante useMemo.
+
+---
+
+## 📈 Posibles mejoras futuras
+
+* Integración con una API REST.
+* Gestión global de estado mediante Context API.
+* Historial de órdenes.
+* Autenticación de usuarios.
+* Base de datos para almacenamiento persistente.
+* Generación de comprobantes o tickets.
+
+---
+
+## 👨‍💻 Autor
+
+Proyecto desarrollado como parte de mi proceso de aprendizaje en React, TypeScript y desarrollo Frontend moderno.
+
+
