@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+
 import MenuItem from "./components/MenuItem";
 import OrderContents from "./components/OrderContents";
 import OrderTotals from "./components/OrderTotals";
